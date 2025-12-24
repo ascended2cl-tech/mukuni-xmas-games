@@ -1,0 +1,7 @@
+{
+  "name": " The Christmas TV Experience",
+  "description": "A premium, nostalgic Christmas journey that transitions from a modern threshold into a 1980s CRT television trivia experience, hosted by an AI narrator.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

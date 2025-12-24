@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master SOPN - Christmas TV Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-color: #f5f1e8;
+      font-family: 'Outfit', sans-serif;
+    }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .font-mono-retro { font-family: 'VT323', monospace; }
+
+    .pixel-text {
+      font-family: 'VT323', monospace;
+      letter-spacing: -0.05em;
+    }
+
+    /* Floating Ferrero Rocher Glow */
+    .rocher-glow {
+      filter: drop-shadow(0 0 15px #d4af37) drop-shadow(0 0 30px #d4af37);
+      animation: spin-glow 3s infinite linear;
+    }
+    @keyframes spin-glow {
+      from { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.2); }
+      to { transform: rotate(360deg) scale(1); }
+    }
+
+    /* Background Sway Animations */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-12deg) translateY(0); }
+      50% { transform: rotate(-5deg) translateY(-20px); }
+    }
+    @keyframes sway-reverse {
+      0%, 100% { transform: rotate(12deg) translateY(0); }
+      50% { transform: rotate(5deg) translateY(-15px); }
+    }
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.1; transform: scale(1); }
+      50% { opacity: 0.2; transform: scale(1.1); }
+    }
+    .animate-sway { animation: sway 5s ease-in-out infinite; }
+    .animate-sway-reverse { animation: sway-reverse 6s ease-in-out infinite; }
+    .animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+
+    /* Horizontal Shake Animation for Incorrect Feedback */
+    @keyframes horizontal-shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+      20%, 40%, 60%, 80% { transform: translateX(10px); }
+    }
+    .animate-shake-horizontal {
+      animation: horizontal-shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    /* Correct Answer Commentary Glow */
+    @keyframes gold-glow {
+      0%, 100% { filter: drop-shadow(0 0 5px gold) brightness(1); }
+      50% { filter: drop-shadow(0 0 20px gold) brightness(1.2); }
+    }
+    .glow-gold {
+      animation: gold-glow 1s ease-in-out infinite;
+    }
+
+    /* Score Pop Animation with Flash */
+    @keyframes score-pop-flash {
+      0% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 0 gold); }
+      20% { transform: scale(1.4); filter: brightness(2) drop-shadow(0 0 15px gold); }
+      100% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 5px gold); }
+    }
+    .animate-score-pop {
+      animation: score-pop-flash 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Jingle Bell Rotation */
+    @keyframes jingle-rotate {
+      0% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+      100% { transform: rotate(-15deg); }
+    }
+    .animate-jingle {
+      display: inline-block;
+      animation: jingle-rotate 1s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    /* Sparkle Animation */
+    @keyframes sparkle-anim {
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.4) rotate(45deg); }
+    }
+    .sparkle-effect {
+      position: relative;
+    }
+    .sparkle-effect::after {
+      content: '✨';
+      position: absolute;
+      top: -15px;
+      right: -15px;
+      animation: sparkle-anim 0.8s ease-out infinite;
+      pointer-events: none;
+    }
+    .sparkle-effect::before {
+      content: '✨';
+      position: absolute;
+      bottom: -15px;
+      left: -15px;
+      animation: sparkle-anim 0.8s ease-out infinite 0.4s;
+      pointer-events: none;
+    }
+
+    .santa-sleigh {
+      position: fixed;
+      z-index: 1000;
+      pointer-events: none;
+      font-size: 6rem;
+      top: 0;
+      left: 0;
+      will-change: transform;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+    }
+
+    /* Snowflakes */
+    @keyframes snow-fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+    .snowflake {
+      position: absolute;
+      top: -10%;
+      color: white;
+      pointer-events: none;
+      z-index: 20;
+      animation: snow-fall linear infinite;
+    }
+
+    .screen-curvature {
+      background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+      box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+      border-radius: 40px;
+    }
+
+    @keyframes crt-flicker {
+      0% { opacity: 0.02; }
+      50% { opacity: 0.04; }
+      100% { opacity: 0.02; }
+    }
+    .animate-crt-flicker { animation: crt-flicker 0.15s infinite; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+      "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+      "react/": "https://esm.sh/react@^19.2.3/",
+      "react": "https://esm.sh/react@^19.2.3",
+      "gsap": "https://esm.sh/gsap@^3.14.2"
+    }
+  }
+  </script>
+</head>
+<body class="analog-grain overflow-hidden">
+  <div id="root"></div>
+</body>
+</html>
